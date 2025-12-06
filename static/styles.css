@@ -1,0 +1,40 @@
+:root{
+  --bg:#0f1724;
+  --panel:#0b1220;
+  --muted:#9aa4b2;
+  --accent:#4f46e5;
+  --accent-2:#06b6d4;
+  --card:#0b1220;
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;margin:0;color:#e6eef6;background:linear-gradient(180deg,#071023 0%, #081027 100%);min-height:100vh}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+.site-header{border-bottom:1px solid rgba(255,255,255,0.03);background:transparent}
+.site-header .container{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:1.25rem;margin:0;color:#fff}
+.status{padding:6px 10px;border-radius:999px;font-size:0.85rem}
+.status.disconnected{background:#2b3340;color:var(--muted)}
+.status.connected{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+
+.layout{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;padding-top:18px}
+.video-panel{background:var(--glass);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+.video-wrapper{display:flex;align-items:center;justify-content:center;background:#000;border-radius:8px;overflow:hidden}
+video{width:100%;height:auto;max-height:60vh;background:#000;border-radius:6px}
+.controls{display:flex;gap:10px;align-items:center;margin-top:12px}
+.btn{padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#e6eef6;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;color:#fff}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+.mode select{padding:6px;border-radius:6px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:#e6eef6}
+
+.sidebar{background:var(--glass);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+.sidebar h2{margin:0 0 8px 0;color:#fff}
+.description{min-height:160px;padding:10px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);color:#dbe9ff;line-height:1.4}
+.meta{margin-top:10px;color:var(--muted)}
+
+.site-footer{margin-top:18px;padding:12px 0;color:var(--muted);font-size:0.85rem}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;}
+  .sidebar{order:2}
+}

@@ -15,7 +15,7 @@ def encode(image: Union[bytes, bytearray, memoryview]):
 
 def image_summarize(img_base64: str, mode: Literal["summarize", "analyze"]) -> str:
     """Make image summary"""
-    chat = ChatOllama(model="moondream")
+    chat = ChatOllama(model="moondream:v2")
 
     # Summary Prompt
     summary_prompt_text = """What's in this image?"""

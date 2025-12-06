@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Realtime Webcam Description</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>Realtime Webcam Description</h1>
+        <div id="status" class="status disconnected">Disconnected</div>
+      </div>
+    </header>
+
+    <main class="container layout">
+      <section class="video-panel">
+        <div class="video-wrapper">
+          <video id="video" autoplay playsinline muted></video>
+        </div>
+        <div class="controls">
+          <button id="start" class="btn primary">Start</button>
+          <button id="stop" class="btn" disabled>Stop</button>
+          <label class="mode">Mode:
+            <select id="mode">
+              <option value="summarize">Summarize</option>
+              <option value="analyze">Analyze</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <h2>Description</h2>
+        <div id="desc" class="description">No description yet.</div>
+        <div class="meta">
+          <small>Last update: <span id="updated">—</span></small>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">Built for quick realtime demos — camera frames sent over WebSocket</div>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
